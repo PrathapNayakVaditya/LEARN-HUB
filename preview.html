@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnHub - Subject Selection</title>
+<style>
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3a0ca3;
+    --accent-color: #f72585;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --cse-blue: #3498db;
+    --aiml-green: #2ecc71;
+    --cic-orange: #f39c12;
+    --border-radius: 12px;
+    --box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+body {
+    background-color: #f5f5f5;
+    color: var(--dark-color);
+    min-height: 100vh;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { font-size: 1.5rem; font-weight: 700; }
+.user-profile { display: flex; align-items: center; gap: 0.75rem; }
+.user-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background-color: white;
+    display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-weight: bold;
+}
+.selection-container {
+    background-color: white; border-radius: var(--border-radius); box-shadow: var(--box-shadow);
+    padding: 2rem; margin-top: 2rem;
+}
+.selection-title { font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 600; }
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+.selection-card {
+    border: 1px solid #e9ecef; border-radius: var(--border-radius);
+    padding: 1.5rem; transition: var(--transition); cursor: pointer;
+}
+.selection-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+.selection-card.active { border-color: var(--primary-color); background-color: rgba(67, 97, 238, 0.05); }
+.selection-card.cse.active { border-color: var(--cse-blue); background-color: rgba(52, 152, 219, 0.05); }
+.selection-card.aiml.active { border-color: var(--aiml-green); background-color: rgba(46, 204, 113, 0.05); }
+.selection-card.cic.active { border-color: var(--cic-orange); background-color: rgba(243, 156, 18, 0.05); }
+.selection-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.selection-card p { color: #6c757d; font-size: 0.9rem; }
+.branch-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem; }
+.cse .branch-icon { background-color: var(--cse-blue); }
+.aiml .branch-icon { background-color: var(--aiml-green); }
+.cic .branch-icon { background-color: var(--cic-orange); }
+.dropdown-container { margin-top: 2rem; }
+.dropdown-group { margin-bottom: 1.5rem; }
+.dropdown-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.dropdown-group select {
+    width: 100%; padding: 0.8rem 1rem; border: 1px solid #e9ecef; border-radius: 8px;
+    font-size: 1rem; transition: var(--transition); background-color: #f8f9fa;
+}
+.dropdown-group select:focus {
+    border-color: var(--primary-color); outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15); background-color: white;
+}
+.continue-btn {
+    display: block; width: 100%; max-width: 300px; margin: 2rem auto 0; padding: 0.9rem;
+    background-color: var(--primary-color); color: white; border: none; border-radius: 8px;
+    font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+}
+.continue-btn:hover { background-color: var(--secondary-color); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(67,97,238,0.25); }
+.continue-btn:disabled { background-color: #adb5bd; cursor: not-allowed; transform: none; box-shadow: none; }
+.spinner {
+    display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%; border-top-color: white; animation: spin 1s ease-in-out infinite; vertical-align: middle; margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 768px) {
+    .container { padding: 1rem; }
+    .selection-grid { grid-template-columns: 1fr; }
+    header { padding: 1rem; flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">LearnHub</div>
+    <div class="user-profile">
+        <span id="username">Guest</span>
+        <div class="user-avatar" id="userAvatar">G</div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="selection-container">
+        <h2 class="selection-title">Select Your Branch</h2>
+        <div class="selection-grid">
+            <div class="selection-card cse" data-branch="cse">
+                <h3><span class="branch-icon">C</span> Computer Science (CSE)</h3>
+                <p>Core computer science subjects and programming</p>
+            </div>
+            <div class="selection-card aiml" data-branch="aiml">
+                <h3><span class="branch-icon">A</span> AI & Machine Learning (AIML)</h3>
+                <p>Artificial intelligence and data science subjects</p>
+            </div>
+            <div class="selection-card cic" data-branch="cic">
+                <h3><span class="branch-icon">I</span> Cloud & IoT (CIC)</h3>
+                <p>Cloud computing and Internet of Things subjects</p>
+            </div>
+        </div>
+
+        <div class="dropdown-container" id="dropdownContainer" style="display: none;">
+            <div class="dropdown-group">
+                <label for="yearSelect">Select Year</label>
+                <select id="yearSelect">
+                    <option value="">-- Select Year --</option>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                </select>
+            </div>
+
+            <div class="dropdown-group">
+                <label for="semesterSelect">Select Semester</label>
+                <select id="semesterSelect" disabled>
+                    <option value="">-- Select Semester --</option>
+                </select>
+            </div>
+
+            <div class="dropdown-group">
+                <label for="subjectSelect">Select Subject</label>
+                <select id="subjectSelect" disabled>
+                    <option value="">-- Select Subject --</option>
+                </select>
+            </div>
+
+            <button class="continue-btn" id="continueBtn" disabled>
+                <span id="continueBtnText">Continue</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Subject Data (same as your code)
+const subjectsData = {
+    cse: {
+        1:{1:["English","Mathematics-I","Applied Chemistry","Programming for Problem Solving Using C","Computer Fundamentals and Digital Logic"],
+           2:["Mathematics-II","Applied Physics","Mathematical Foundations of Computer Science","Data Structures","Computer Organization"]},
+        2:{3:["Numerical Methods & Vector Calculus","Object Oriented Programming through C++","Software Engineering","Operating Systems","Python Programming"],
+           4:["Probability and Statistics","Data Base Management Systems","Design and Analysis of Algorithms","Java Programming","Managerial Economics and Financial Accountancy"]},
+        3:{5:["Data Warehousing and Data Mining","Formal Languages and Automata Theory","Computer Networks","Soft Skills"],
+           6:["Compiler Design","Machine Learning","Cryptography and Network Security","Employability Skills"]},
+        4:{7:["Universal Human Values-2:Understanding Harmony"],8:["Project Work (Project work, seminar and internship in industry)"]}
+    },
+    aiml: {
+        1:{1:["English","Mathematics-1","Applied Chemistry","Programming for Problem Solving Using C","Computer Engineering Workshop"],
+           2:["Mathematics-II","Applied Physics","Digital Logic Design","Python Programming","Data Structures"]},
+        2:{3:["Numerical Methods and Linear Algebra","Mathematical Foundations for Machine Learning","Object Oriented Programming with JAVA","Database Management Systems","Introduction to AI & ML"],
+           4:["Probability and Statistics","Computer Organization","Data Warehousing and Mining","Automata Theory and Compiler Design","Managerial Economics and Financial Accountancy"]},
+        3:{5:["Design and Analysis of Algorithms","Operating Systems","Machine Learning","Soft Skills","Competitive Programming"],
+           6:["Computer Networks","Deep Learning","Software Engineering","Employability Skills"]},
+        4:{7:["Universal Human Values-2:Understanding Harmony","Skill Oriented Course - V"],8:["Project Work (Project work, seminar and internship in industry)"]}
+    },
+    cic: {
+        1:{1:["English","Mathematics-I","Applied Physics","Programming for Problem Solving Using C","Computer Engineering Workshop"],
+           2:["Mathematics-II","Applied Chemistry","Digital Logic Design","Python Programming","Data Structures"]},
+        2:{3:["Numerical Methods & Vector Calculus","Mathematical Foundations of Computer Science","Micro Processors & Micro Controllers","Operating Systems","Java Programming","Free and Open Source Software"],
+           4:["Probability and Statistics","Data Base Management Systems","Computer Organization and Architecture","Formal Languages and Automata Theory","Managerial Economics and Financial Accountancy","Android App Development","English Proficiency"]},
+        3:{5:["Design and Analysis of Algorithms","IoT Architecture and its Protocols","Computer Communication and Networks","Web App Development","Employability Skills"],
+           6:["Cryptography and Network Security","Introduction to Cyber Security","Blockchain Technologies","Soft Skills","Competitive Programming"]}
+    }
+};
+
+// DOM Elements
+const branchCards = document.querySelectorAll('.selection-card');
+const dropdownContainer = document.getElementById('dropdownContainer');
+const yearSelect = document.getElementById('yearSelect');
+const semesterSelect = document.getElementById('semesterSelect');
+const subjectSelect = document.getElementById('subjectSelect');
+const continueBtn = document.getElementById('continueBtn');
+const continueBtnText = document.getElementById('continueBtnText');
+
+let currentBranch=null,currentYear=null,currentSemester=null,currentSubject=null;
+
+// Branch selection
+branchCards.forEach(card=>{
+    card.addEventListener('click',()=>{
+        branchCards.forEach(c=>c.classList.remove('active'));
+        card.classList.add('active');
+
+        currentBranch = card.getAttribute('data-branch');
+
+        dropdownContainer.style.display = 'block';
+
+        yearSelect.value = '';
+        semesterSelect.disabled = true;
+        semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+
+        subjectSelect.disabled = true;
+        subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+
+        continueBtn.disabled = true;
+    });
+});
+
+// Year selection
+yearSelect.addEventListener('change',()=>{
+    currentYear = Number(yearSelect.value);
+    semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+    subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+    subjectSelect.disabled = true;
+    continueBtn.disabled = true;
+
+    if(currentYear && subjectsData[currentBranch][currentYear]){
+        semesterSelect.disabled = false;
+        Object.keys(subjectsData[currentBranch][currentYear]).forEach(sem=>{
+            const opt=document.createElement('option');
+            opt.value=sem;
+            opt.textContent=`Semester ${sem}`;
+            semesterSelect.appendChild(opt);
+        });
+    } else {
+        semesterSelect.disabled = true;
+    }
+});
+
+// Semester selection
+semesterSelect.addEventListener('change',()=>{
+    currentSemester = Number(semesterSelect.value);
+    subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+    continueBtn.disabled = true;
+
+    if(currentSemester && subjectsData[currentBranch][currentYear][currentSemester]){
+        subjectSelect.disabled = false;
+        subjectsData[currentBranch][currentYear][currentSemester].forEach(sub=>{
+            const opt=document.createElement('option');
+            opt.value=sub;
+            opt.textContent=sub;
+            subjectSelect.appendChild(opt);
+        });
+    } else {
+        subjectSelect.disabled = true;
+    }
+});
+
+// Subject selection
+subjectSelect.addEventListener('change',()=>{
+    currentSubject = subjectSelect.value;
+    continueBtn.disabled = !currentSubject;
+});
+
+// Continue button (UPDATED)
+continueBtn.addEventListener('click', ()=>{
+    if(currentBranch && currentYear && currentSemester && currentSubject){
+
+        continueBtnText.innerHTML = '<span class="spinner"></span> Loading...';
+        continueBtn.disabled = true;
+
+        // Step 1 Fix — Save selections for next page
+        localStorage.setItem("branch", currentBranch);
+        localStorage.setItem("year", currentYear);
+        localStorage.setItem("semester", currentSemester);
+        localStorage.setItem("subject", currentSubject);
+
+        // Go to resources
+        setTimeout(()=>{
+            window.location.href = "resource.html";
+        }, 900);
+    }
+});
+</script>
+
+</body>
+</html>

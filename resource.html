@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Educational Resources</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --danger-color: #ef233c;
+            --cse-blue: #3498db;
+            --aiml-green: #2ecc71;
+            --cic-orange: #f39c12;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Selection Page Styles */
+        .selection-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .selection-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .selection-card {
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .selection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .selection-card.active {
+            border-color: var(--primary-color);
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .selection-card.cse.active {
+            border-color: var(--cse-blue);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .selection-card.aiml.active {
+            border-color: var(--aiml-green);
+            background-color: rgba(46, 204, 113, 0.05);
+        }
+
+        .selection-card.cic.active {
+            border-color: var(--cic-orange);
+            background-color: rgba(243, 156, 18, 0.05);
+        }
+
+        .selection-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .selection-card p {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .branch-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .cse .branch-icon {
+            background-color: var(--cse-blue);
+        }
+
+        .aiml .branch-icon {
+            background-color: var(--aiml-green);
+        }
+
+        .cic .branch-icon {
+            background-color: var(--cic-orange);
+        }
+
+        .dropdown-container {
+            margin-top: 2rem;
+        }
+
+        .dropdown-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .dropdown-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .dropdown-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .dropdown-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            background-color: white;
+        }
+
+        .continue-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 2rem auto 0;
+            padding: 0.9rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .continue-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+        }
+
+        .continue-btn:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Resources Page Styles */
+        .resource-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .resource-header h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-header p {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+
+        .resource-category {
+            margin-bottom: 2.5rem;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+
+        .resource-thumbnail {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .pdf-thumbnail {
+            background-color: #f1c40f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            background-color: #e74c3c;
+        }
+
+        .syllabus-thumbnail {
+            background-color: #2ecc71;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modelpaper-thumbnail {
+            background-color: #9b59b6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resource-icon {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            text-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .resource-info {
+            padding: 1.5rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .resource-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .resource-link:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.7rem 1.5rem;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .selection-grid,
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .resource-thumbnail {
+                height: 140px;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">LearnHub</div>
+        <div class="user-profile">
+            <span id="username">Guest</span>
+            <div class="user-avatar" id="userAvatar">G</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Selection Page (shown by default) -->
+        <div id="selectionPage" class="selection-container">
+            <h2 class="selection-title">Select Your Branch</h2>
+            <div class="selection-grid">
+                <div class="selection-card cse" data-branch="cse">
+                    <h3><span class="branch-icon">C</span> Computer Science (CSE)</h3>
+                    <p>Core computer science subjects and programming</p>
+                </div>
+                <div class="selection-card aiml" data-branch="aiml">
+                    <h3><span class="branch-icon">A</span> AI & Machine Learning (AIML)</h3>
+                    <p>Artificial intelligence and data science subjects</p>
+                </div>
+                <div class="selection-card cic" data-branch="cic">
+                    <h3><span class="branch-icon">I</span> Cloud & IoT (CIC)</h3>
+                    <p>Cloud computing and Internet of Things subjects</p>
+                </div>
+            </div>
+
+            <div class="dropdown-container" id="dropdownContainer" style="display: none;">
+                <div class="dropdown-group">
+                    <label for="yearSelect">Select Year</label>
+                    <select id="yearSelect">
+                        <option value="">-- Select Year --</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                        <option value="4">Fourth Year</option>
+                    </select>
+                </div>
+
+                <div class="dropdown-group">
+                    <label for="semesterSelect">Select Semester</label>
+                    <select id="semesterSelect" disabled>
+                        <option value="">-- Select Semester --</option>
+                    </select>
+                </div>
+
+                <div class="dropdown-group">
+                    <label for="subjectSelect">Select Subject</label>
+                    <select id="subjectSelect" disabled>
+                        <option value="">-- Select Subject --</option>
+                    </select>
+                </div>
+
+                <button class="continue-btn" id="continueBtn" disabled>
+                    <span id="continueBtnText">Continue</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Resources Page (hidden by default) -->
+        <div id="resourcesPage" style="display: none;">
+            <div class="resource-header">
+                <h2 id="resourceSubjectTitle">Subject Title</h2>
+                <p id="resourceBranchSemester">Branch • Year • Semester</p>
+            </div>
+
+            <div class="resource-category">
+                <h3 class="category-title"><i class="fas fa-book"></i> Syllabus</h3>
+                <div class="resource-grid" id="syllabusResources">
+                    <!-- Syllabus resources will be added here by JavaScript -->
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h3 class="category-title"><i class="fas fa-file-pdf"></i> PDF Resources</h3>
+                <div class="resource-grid" id="pdfResources">
+                    <!-- PDF resources will be added here by JavaScript -->
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h3 class="category-title"><i class="fas fa-video"></i> Video Tutorials</h3>
+                <div class="resource-grid" id="videoResources">
+                    <!-- Video resources will be added here by JavaScript -->
+                </div>
+            </div>
+
+            <div class="resource-category">
+                <h3 class="category-title"><i class="fas fa-file-alt"></i> Model Papers</h3>
+                <div class="resource-grid" id="modelPaperResources">
+                    <!-- Model paper resources will be added here by JavaScript -->
+                </div>
+            </div>
+
+            <a href="#" class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Back to Selection</a>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive R20 Regulation Data
+        const subjectsData = {
+            cse: {
+                1: {
+                    1: ["English", "Mathematics-I", "Applied Chemistry", "Programming for Problem Solving Using C", "Computer Fundamentals and Digital Logic"],
+                    2: ["Mathematics-II", "Applied Physics", "Mathematical Foundations of Computer Science", "Data Structures", "Computer Organization"]
+                },
+                2: {
+                    3: ["Numerical Methods & Vector Calculus", "Object Oriented Programming through C++", "Software Engineering", "Operating Systems", "Python Programming"],
+                    4: ["Probability and Statistics", "Data Base Management Systems", "Design and Analysis of Algorithms", "Java Programming", "Managerial Economics and Financial Accountancy"]
+                },
+                3: {
+                    5: ["Data Warehousing and Data Mining", "Formal Languages and Automata Theory", "Computer Networks", "Soft Skills"],
+                    6: ["Compiler Design", "Machine Learning", "Cryptography and Network Security", "Employability Skills"]
+                },
+                4: {
+                    7: ["Universal Human Values-2:Understanding Harmony"],
+                    8: ["Project Work (Project work, seminar and internship in industry)"]
+                }
+            },
+            aiml: {
+                1: {
+                    1: ["English", "Mathematics-1", "Applied Chemistry", "Programming for Problem Solving Using C", "Computer Engineering Workshop"],
+                    2: ["Mathematics-II", "Applied Physics", "Digital Logic Design", "Python Programming", "Data Structures"]
+                },
+                2: {
+                    3: ["Numerical Methods and Linear Algebra", "Mathematical Foundations for Machine Learning", "Object Oriented Programming with JAVA", "Database Management Systems", "Introduction to Artificial Intelligence and Machine Learning"],
+                    4: ["Probability and Statistics", "Computer Organization", "Data Warehousing and Mining", "Automata Theory and Compiler Design", "Managerial Economics and Financial Accountancy"]
+                },
+                3: {
+                    5: ["Design and Analysis of Algorithms","Operating Systems","Machine Learning","Soft Skills","Competitive Programming"],
+                    6: ["Computer Networks","Deep Learning","Software Engineering","Employability Skills"]
+                },
+                4: {
+                    7: ["Universal Human Values-2:Understanding Harmony","Skill Oriented Course - V"],
+                    8: ["Project Work (Project work, seminar and internship in industry)"]
+                }
+            },
+            cic: {
+                1: {
+                    1: ["English","Mathematics -I","Applied Physics","Programming for Problem Solving Using C","Computer Engineering Workshop"],
+                    2: ["Mathematics-II","Applied Chemistry","Digital Logic Design","Python Programming","Data Structures"]
+                },
+                2: {
+                    3: ["Numerical Methods & Vector Calculus","Mathematical Foundations of Computer Science","Micro Processors & Micro Controllers","Operating Systems","Java Programming","Free and Open Source Software"],
+                    4: ["Probability and Statistics","Data Base Management Systems","Computer Organization and Architecture","Formal Languages and Automata Theory","Managerial Economics and Financial Accountancy","Android Application Development(Skill Oriented Course)","English Proficiency"]
+                },
+                3: {
+                    5: ["Design and Analysis of Algorithms","IoT Architecture and its Protocols","Computer Communication and Networks","Web Application Development(Skill Oriented Course)","Employability Skills"],
+                    6: ["Cryptography and Network Security","Introduction to Cyber Security","Blockchain Technologies","Soft Skills (Skill Oriented Course)","Competitive programming"]
+                }
+            }
+        };
+
+        // Comprehensive Resources for all subjects
+        const resourcesData = {
+            cse: {
+                "English": {
+                    syllabus: [
+                        {
+                            title: "English Syllabus",
+                            description: "Complete syllabus for English as per regulations",
+                            url: "https://srkrec.edu.in/files/SYLLABUS/R23/B.Tech_R23_I%20_Year_%20AIML%20_Syllabus%20_FINAL.pdff"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "English Grammar Guide",
+                            description: "Comprehensive guide to English grammar and communication",
+                            url: "https://ismailabdi.wordpress.com/wp-content/uploads/2018/02/basic-english-grammar.pdf"
+                        },
+                        {
+                            title: "Technical Writing Handbook",
+                            description: "Guide to technical writing for engineers",
+                            url: "https://www.mit.edu/course/21/21.guide/tech-comm.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "English Communication Skills",
+                            description: "Complete course on English communication",
+                            url: "https://www.youtube.com/watch?v=wMb-CQSKLiA&list=PL3qvHcrYGy1sU_1nMMVrfFEhYROpQtVXV",
+                            thumbnail: "https://img.youtube.com/vi/3q8XUS6KX0A/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "English Model Paper 2023",
+                            description: "Latest model question paper for English",
+                            url: "https://www.scribd.com/doc/135958443/B-Tech-I-year-English-Previous-Papers"
+                        }
+                    ]
+                },
+                "Mathematics-I": {
+                    syllabus: [
+                        {
+                            title: "R20 Mathematics-I Syllabus",
+                            description: "Complete syllabus for Mathematics-I as per R20 regulations",
+                            url: "https://srkrec.edu.in/files/SYLLABUS/R23/B.Tech_R23_I%20_Year_%20AIML%20_Syllabus%20_FINAL.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Engineering Mathematics Vol-1",
+                            description: "Comprehensive textbook for Mathematics-I",
+                            url: "https://www.mheducation.com/highered/engineering-mathematics.pdf"
+                        },
+                        {
+                            title: "Calculus Notes",
+                            description: "Detailed notes on differential calculus",
+                            url: "https://www.math.cuhk.edu.hk/course_builder/calculus-notes.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Mathematics-I Complete Course",
+                            description: "Full video course on Engineering Mathematics",
+                            url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ27O6dJgN4DfLJup6x7VtK",
+                            thumbnail: "https://img.youtube.com/vi/KbXTZbZRgD0/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "Math-I Model Paper 2023",
+                            description: "Latest model question paper for Mathematics-I",
+                            url: "https://jntuh.ac.in/uploads/model-papers/Math1_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Applied Chemistry": {
+                    syllabus: [
+                        {
+                            title: "R20 Applied Chemistry Syllabus",
+                            description: "Complete syllabus for Applied Chemistry as per R20 regulations",
+                            url: "https://srkrec.edu.in/files/SYLLABUS/R23/B.Tech_R23_I%20_Year_%20AIML%20_Syllabus%20_FINAL.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Engineering Chemistry Textbook",
+                            description: "Comprehensive textbook for Applied Chemistry",
+                            url: "https://www.vssut.ac.in/lecture_notes/lecture1423904150.pdf"
+                        },
+                        {
+                            title: "Chemistry Lab Manual",
+                            description: "Practical experiments and procedures",
+                            url: "https://www.chemistrylabmanual.com/engineering-chemistry.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Applied Chemistry Course",
+                            description: "Complete video course on Engineering Chemistry",
+                            url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ27O6dJgN4DfLJup6x7VtK",
+                            thumbnail: "https://img.youtube.com/vi/KbXTZbZRgD0/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "Chemistry Model Paper 2023",
+                            description: "Latest model question paper for Applied Chemistry",
+                            url: "https://jntuh.ac.in/uploads/model-papers/Chemistry_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Programming for Problem Solving Using C": {
+                    syllabus: [
+                        {
+                            title: "R20 C Programming Syllabus",
+                            description: "Complete syllabus for C Programming as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_CProgramming.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Let Us C - Yashwant Kanetkar",
+                            description: "Popular C programming textbook PDF",
+                            url: "https://www.pdfdrive.com/let-us-c-e18553531.html"
+                        },
+                        {
+                            title: "C Programming Notes",
+                            description: "Comprehensive notes on C programming",
+                            url: "https://www.vssut.ac.in/lecture_notes/lecture1423904150.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "C Programming Full Course",
+                            description: "Complete video course on C programming",
+                            url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
+                            thumbnail: "https://img.youtube.com/vi/KJgsSFOSQv0/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "C Programming Model Paper 2023",
+                            description: "Latest model question paper for C Programming",
+                            url: "https://jntuh.ac.in/uploads/model-papers/CProgramming_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Computer Fundamentals and Digital Logic": {
+                    syllabus: [
+                        {
+                            title: "R20 Digital Logic Syllabus",
+                            description: "Complete syllabus for Digital Logic as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_DigitalLogic.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Digital Logic Design Textbook",
+                            description: "Morris Mano Digital Design textbook",
+                            url: "https://www.pdfdrive.com/digital-design-by-morris-mano-e18553531.html"
+                        },
+                        {
+                            title: "Digital Electronics Notes",
+                            description: "Comprehensive notes on digital logic",
+                            url: "https://www.vssut.ac.in/lecture_notes/lecture1423904150.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Digital Logic Design Course",
+                            description: "Complete video course on digital logic",
+                            url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm",
+                            thumbnail: "https://img.youtube.com/vi/QZwneRb-zqA/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "Digital Logic Model Paper 2023",
+                            description: "Latest model question paper for Digital Logic",
+                            url: "https://jntuh.ac.in/uploads/model-papers/DigitalLogic_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Mathematics-II": {
+                    syllabus: [
+                        {
+                            title: "R20 Mathematics-II Syllabus",
+                            description: "Complete syllabus for Mathematics-II as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_Mathematics2.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Engineering Mathematics Vol-2",
+                            description: "Comprehensive textbook for Mathematics-II",
+                            url: "https://www.mheducation.com/highered/engineering-mathematics-vol2.pdf"
+                        },
+                        {
+                            title: "Integral Calculus Notes",
+                            description: "Detailed notes on integral calculus",
+                            url: "https://www.math.cuhk.edu.hk/course_builder/integral-calculus-notes.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Mathematics-II Complete Course",
+                            description: "Full video course on Engineering Mathematics-II",
+                            url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ27O6dJgN4DfLJup6x7VtK",
+                            thumbnail: "https://img.youtube.com/vi/KbXTZbZRgD0/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "Math-II Model Paper 2023",
+                            description: "Latest model question paper for Mathematics-II",
+                            url: "https://jntuh.ac.in/uploads/model-papers/Math2_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Applied Physics": {
+                    syllabus: [
+                        {
+                            title: "R20 Applied Physics Syllabus",
+                            description: "Complete syllabus for Applied Physics as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_AppliedPhysics.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Engineering Physics Textbook",
+                            description: "Comprehensive textbook for Applied Physics",
+                            url: "https://www.vssut.ac.in/lecture_notes/engineering-physics.pdf"
+                        },
+                        {
+                            title: "Physics Lab Manual",
+                            description: "Practical experiments and procedures",
+                            url: "https://www.physicslabmanual.com/engineering-physics.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Applied Physics Course",
+                            description: "Complete video course on Engineering Physics",
+                            url: "https://www.youtube.com/playlist?list=PLU6SqdYcYsfJ27O6dJgN4DfLJup6x7VtK",
+                            thumbnail: "https://img.youtube.com/vi/KbXTZbZRgD0/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "Physics Model Paper 2023",
+                            description: "Latest model question paper for Applied Physics",
+                            url: "https://jntuh.ac.in/uploads/model-papers/Physics_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Mathematical Foundations of Computer Science": {
+                    syllabus: [
+                        {
+                            title: "R20 MFCS Syllabus",
+                            description: "Complete syllabus for MFCS as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_MFCS.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Discrete Mathematics Textbook",
+                            description: "Comprehensive textbook for MFCS",
+                            url: "https://www.vssut.ac.in/lecture_notes/discrete-mathematics.pdf"
+                        },
+                        {
+                            title: "MFCS Notes",
+                            description: "Detailed notes on mathematical foundations",
+                            url: "https://www.mfcsnotes.com/engineering-mfcs.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "MFCS Complete Course",
+                            description: "Full video course on Mathematical Foundations",
+                            url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRj9lld8sWIUNwlKfdUoPd1Y",
+                            thumbnail: "https://img.youtube.com/vi/B31LgI4Y4DQ/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "MFCS Model Paper 2023",
+                            description: "Latest model question paper for MFCS",
+                            url: "https://jntuh.ac.in/uploads/model-papers/MFCS_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Data Structures": {
+                    syllabus: [
+                        {
+                            title: "R20 Data Structures Syllabus",
+                            description: "Complete syllabus for Data Structures as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_DataStructures.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Data Structures Handbook",
+                            description: "Comprehensive guide to data structures",
+                            url: "https://www.vssut.ac.in/lecture_notes/data-structures.pdf"
+                        },
+                        {
+                            title: "DS Algorithms Notes",
+                            description: "Detailed notes on data structures and algorithms",
+                            url: "https://www.dsalgo.com/engineering-notes.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Data Structures Course",
+                            description: "Complete video course on Data Structures",
+                            url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRj9lld8sWIUNwlKfdUoPd1Y",
+                            thumbnail: "https://img.youtube.com/vi/B31LgI4Y4DQ/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "DS Model Paper 2023",
+                            description: "Latest model question paper for Data Structures",
+                            url: "https://jntuh.ac.in/uploads/model-papers/DataStructures_R20_2023.pdf"
+                        }
+                    ]
+                },
+                "Computer Organization": {
+                    syllabus: [
+                        {
+                            title: "R20 CO Syllabus",
+                            description: "Complete syllabus for Computer Organization as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_ComputerOrganization.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "Computer Organization Textbook",
+                            description: "Comprehensive textbook for CO",
+                            url: "https://www.vssut.ac.in/lecture_notes/computer-organization.pdf"
+                        },
+                        {
+                            title: "CO Notes",
+                            description: "Detailed notes on computer organization",
+                            url: "https://www.conotes.com/engineering-co.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "Computer Organization Course",
+                            description: "Complete video course on CO",
+                            url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRj9lld8sWIUNwlKfdUoPd1Y",
+                            thumbnail: "https://img.youtube.com/vi/B31LgI4Y4DQ/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "CO Model Paper 2023",
+                            description: "Latest model question paper for Computer Organization",
+                            url: "https://jntuh.ac.in/uploads/model-papers/ComputerOrganization_R20_2023.pdf"
+                        }
+                    ]
+                },
+                // Additional CSE subjects would follow the same pattern...
+                "Object Oriented Programming through C++": {
+                    syllabus: [
+                        {
+                            title: "R20 OOPs Syllabus",
+                            description: "Complete syllabus for OOPs as per R20 regulations",
+                            url: "https://jntuh.ac.in/uploads/syllabi/Syllabus_R20_OOPs.pdf"
+                        }
+                    ],
+                    pdfs: [
+                        {
+                            title: "OOPs with C++ Textbook",
+                            description: "Comprehensive textbook for OOPs",
+                            url: "https://www.vssut.ac.in/lecture_notes/oops-cpp.pdf"
+                        }
+                    ],
+                    videos: [
+                        {
+                            title: "OOPs with C++ Course",
+                            description: "Complete video course on OOPs",
+                            url: "https://www.youtube.com/playlist?list=PLBlnK6fEyqRj9lld8sWIUNwlKfdUoPd1Y",
+                            thumbnail: "https://img.youtube.com/vi/B31LgI4Y4DQ/maxresdefault.jpg"
+                        }
+                    ],
+                    modelPapers: [
+                        {
+                            title: "OOPs Model Paper 2023",
+                            description: "Latest model question paper for OOPs",
+                            url: "https://jntuh.ac.in/uploads/model-papers/OOPs_R20_2023.pdf"
+                        }
+                    ]
+                }
+            },
+                        "aiml": {
+                            "Object Oriented Programming with JAVA": {
+                                "syllabus": [
+                                    {
+                                        "title": "Java Syllabus",
+                                        "description": "Complete syllabus for Java programming",
+                                        "url": "syllabus/aiml/sem3/java_syllabus.pdf"
+                                    }
+                                ],
+                                "pdfs": [
+                                    {
+                                        "title": "Java Programming Guide",
+                                        "description": "Comprehensive Java programming PDF",
+                                        "url": "pdfs/aiml/sem3/java_guide.pdf"
+                                    }
+                                ],
+                                "videos": [
+                                    {
+                                        "title": "Java OOP Tutorials",
+                                        "description": "Complete Java OOP course",
+                                        "url": "https://youtube.com/playlist?list=PLz8gl4BEGkEGYXNZrIRHJUSoxS_FPBrDy",
+                                        "thumbnail": "https://img.youtube.com/vi/8cm1x6bXLAk/maxresdefault.jpg"
+                                    }
+                                ],
+                                "modelPapers": [
+                                    {
+                                        "title": "Java Model Paper",
+                                        "description": "Practice questions for Java exam",
+                                        "url": "model_papers/aiml/sem3/java_model.pdf"
+                                    }
+                                ]
+                            }
+                        },
+                        "cic": {
+                            "IoT Architecture": {
+                                "syllabus": [
+                                    {
+                                        "title": "IoT Syllabus",
+                                        "description": "Complete syllabus for IoT Architecture",
+                                        "url": "syllabus/cic/sem5/iot_syllabus.pdf"
+                                    }
+                                ],
+                                "pdfs": [
+                                    {
+                                        "title": "IoT Architecture Guide",
+                                        "description": "Detailed guide to IoT systems",
+                                        "url": "pdfs/cic/sem5/iot_guide.pdf"
+                                    }
+                                ],
+                                "videos": [
+                                    {
+                                        "title": "IoT Architecture Course",
+                                        "description": "Complete video course on IoT",
+                                        "url": "https://www.youtube.com/playlist?list=PL9ooVrP1hQOHY-BeYrKHDrHKsJO8vGxFL",
+                                        "thumbnail": "https://img.youtube.com/vi/LlhmzVL5bm8/maxresdefault.jpg"
+                                    }
+                                ],
+                                "modelPapers": [
+                                    {
+                                        "title": "IoT Model Questions",
+                                        "description": "Practice questions for IoT exam",
+                                        "url": "model_papers/cic/sem5/iot_questions.pdf"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+        // DOM Elements
+        const selectionPage = document.getElementById('selectionPage');
+        const resourcesPage = document.getElementById('resourcesPage');
+        const branchCards = document.querySelectorAll('.selection-card');
+        const dropdownContainer = document.getElementById('dropdownContainer');
+        const yearSelect = document.getElementById('yearSelect');
+        const semesterSelect = document.getElementById('semesterSelect');
+        const subjectSelect = document.getElementById('subjectSelect');
+        const continueBtn = document.getElementById('continueBtn');
+        const continueBtnText = document.getElementById('continueBtnText');
+        const usernameSpan = document.getElementById('username');
+        const userAvatar = document.getElementById('userAvatar');
+        const resourceSubjectTitle = document.getElementById('resourceSubjectTitle');
+        const resourceBranchSemester = document.getElementById('resourceBranchSemester');
+        const syllabusResources = document.getElementById('syllabusResources');
+        const pdfResources = document.getElementById('pdfResources');
+        const videoResources = document.getElementById('videoResources');
+        const modelPaperResources = document.getElementById('modelPaperResources');
+        const backBtn = document.getElementById('backBtn');
+
+        // Current selections
+        let currentBranch = null;
+        let currentYear = null;
+        let currentSemester = null;
+        let currentSubject = null;
+
+        // Initialize user from localStorage
+        function initUser() {
+            const user = JSON.parse(localStorage.getItem('learnhub_currentUser'));
+            if (user) {
+                usernameSpan.textContent = user.email || 'User';
+                userAvatar.textContent = user.email ? user.email.charAt(0).toUpperCase() : 'U';
+            }
+        }
+
+        // Check URL for direct resource access
+        function checkUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const branch = urlParams.get('branch');
+            const year = urlParams.get('year');
+            const semester = urlParams.get('semester');
+            const subject = urlParams.get('subject');
+
+            if (branch && year && semester && subject) {
+                // Show resources page directly
+                showResourcesPage(branch, year, semester, subject);
+            }
+        }
+
+        // Show resources page with selected subject
+        function showResourcesPage(branch, year, semester, subject) {
+            currentBranch = branch;
+            currentYear = year;
+            currentSemester = semester;
+            currentSubject = subject;
+
+            // Update page title
+            resourceSubjectTitle.textContent = subject;
+            
+            // Update branch/semester info
+            const branchNames = {
+                cse: "Computer Science",
+                aiml: "AI & Machine Learning",
+                cic: "Cloud & IoT"
+            };
+            resourceBranchSemester.textContent = `${branchNames[branch]} • Year ${year} • Semester ${semester}`;
+
+            // Load resources
+            loadResources(branch, subject);
+
+            // Switch to resources page
+            selectionPage.style.display = 'none';
+            resourcesPage.style.display = 'block';
+        }
+
+        // Load resources for selected subject
+        function loadResources(branch, subject) {
+            // Clear existing resources
+            syllabusResources.innerHTML = '';
+            pdfResources.innerHTML = '';
+            videoResources.innerHTML = '';
+            modelPaperResources.innerHTML = '';
+
+            // Get resources for this subject
+            const resources = resourcesData[branch]?.[subject] || {};
+
+            // Add syllabus resources
+            if (resources.syllabus) {
+                resources.syllabus.forEach(resource => {
+                    syllabusResources.appendChild(createResourceCard(
+                        resource.title,
+                        resource.description,
+                        resource.url,
+                        'syllabus'
+                    ));
+                });
+            } else {
+                syllabusResources.innerHTML = '<p>No syllabus resources available for this subject.</p>';
+            }
+
+            // Add PDF resources
+            if (resources.pdfs) {
+                resources.pdfs.forEach(resource => {
+                    pdfResources.appendChild(createResourceCard(
+                        resource.title,
+                        resource.description,
+                        resource.url,
+                        'pdf'
+                    ));
+                });
+            } else {
+                pdfResources.innerHTML = '<p>No PDF resources available for this subject.</p>';
+            }
+
+            // Add video resources
+            if (resources.videos) {
+                resources.videos.forEach(resource => {
+                    videoResources.appendChild(createResourceCard(
+                        resource.title,
+                        resource.description,
+                        resource.url,
+                        'video',
+                        resource.thumbnail
+                    ));
+                });
+            } else {
+                videoResources.innerHTML = '<p>No video resources available for this subject.</p>';
+            }
+
+            // Add model paper resources
+            if (resources.modelPapers) {
+                resources.modelPapers.forEach(resource => {
+                    modelPaperResources.appendChild(createResourceCard(
+                        resource.title,
+                        resource.description,
+                        resource.url,
+                        'modelpaper'
+                    ));
+                });
+            } else {
+                modelPaperResources.innerHTML = '<p>No model papers available for this subject.</p>';
+            }
+        }
+
+        // Create a resource card element
+        function createResourceCard(title, description, url, type, thumbnailUrl) {
+            const card = document.createElement('div');
+            card.className = 'resource-card';
+
+            // Create thumbnail
+            const thumbnail = document.createElement('div');
+            thumbnail.className = `resource-thumbnail ${type}-thumbnail`;
+            
+            if (type === 'video' && thumbnailUrl) {
+                thumbnail.style.backgroundImage = `url('${thumbnailUrl}')`;
+                thumbnail.innerHTML = '<i class="fas fa-play play-icon"></i>';
+            } else {
+                let iconClass;
+                switch(type) {
+                    case 'pdf': iconClass = 'fas fa-file-pdf'; break;
+                    case 'video': iconClass = 'fas fa-video'; break;
+                    case 'syllabus': iconClass = 'fas fa-book'; break;
+                    case 'modelpaper': iconClass = 'fas fa-file-alt'; break;
+                    default: iconClass = 'fas fa-file';
+                }
+                thumbnail.innerHTML = `<i class="${iconClass} resource-icon"></i>`;
+            }
+
+            // Create info section
+            const info = document.createElement('div');
+            info.className = 'resource-info';
+
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'resource-title';
+            titleEl.textContent = title;
+
+            const descEl = document.createElement('p');
+            descEl.className = 'resource-description';
+            descEl.textContent = description;
+
+            const link = document.createElement('a');
+            link.className = 'resource-link';
+            link.href = url;
+            link.target = '_blank';
+            link.textContent = type === 'video' ? 'Watch Video' : 'View Resource';
+
+            // Add download attribute for PDFs
+            if (type === 'pdf' || type === 'syllabus' || type === 'modelpaper') {
+                link.setAttribute('download', '');
+            }
+
+            // Assemble the card
+            info.appendChild(titleEl);
+            info.appendChild(descEl);
+            info.appendChild(link);
+
+            card.appendChild(thumbnail);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        // Handle branch selection
+        branchCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active class from all cards
+                branchCards.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to selected card
+                card.classList.add('active');
+                
+                // Set current branch
+                currentBranch = card.getAttribute('data-branch');
+                
+                // Show dropdown container
+                dropdownContainer.style.display = 'block';
+                
+                // Reset other selections
+                yearSelect.value = '';
+                semesterSelect.disabled = true;
+                semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+                subjectSelect.disabled = true;
+                subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+                continueBtn.disabled = true;
+            });
+        });
+
+        // Handle year selection
+        yearSelect.addEventListener('change', () => {
+            currentYear = yearSelect.value;
+            
+            if (currentYear) {
+                semesterSelect.disabled = false;
+                semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+                
+                // Add available semesters for selected year
+                const semesters = Object.keys(subjectsData[currentBranch][currentYear]);
+                semesters.forEach(sem => {
+                    const option = document.createElement('option');
+                    option.value = sem;
+                    option.textContent = `Semester ${sem}`;
+                    semesterSelect.appendChild(option);
+                });
+            } else {
+                semesterSelect.disabled = true;
+                semesterSelect.innerHTML = '<option value="">-- Select Semester --</option>';
+                subjectSelect.disabled = true;
+                subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+                continueBtn.disabled = true;
+            }
+            
+            currentSemester = null;
+            currentSubject = null;
+        });
+
+        // Handle semester selection
+        semesterSelect.addEventListener('change', () => {
+            currentSemester = semesterSelect.value;
+            
+            if (currentSemester) {
+                subjectSelect.disabled = false;
+                subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+                
+                // Add available subjects for selected semester
+                const subjects = subjectsData[currentBranch][currentYear][currentSemester];
+                subjects.forEach(sub => {
+                    const option = document.createElement('option');
+                    option.value = sub;
+                    option.textContent = sub;
+                    subjectSelect.appendChild(option);
+                });
+            } else {
+                subjectSelect.disabled = true;
+                subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+                continueBtn.disabled = true;
+            }
+            
+            currentSubject = null;
+        });
+
+        // Handle subject selection
+        subjectSelect.addEventListener('change', () => {
+            currentSubject = subjectSelect.value;
+            continueBtn.disabled = !currentSubject;
+        });
+
+        // Handle continue button
+        continueBtn.addEventListener('click', () => {
+            if (currentBranch && currentYear && currentSemester && currentSubject) {
+                // Show loading state
+                continueBtnText.innerHTML = '<span class="spinner"></span> Loading...';
+                continueBtn.disabled = true;
+                
+                // Store selection in localStorage
+                localStorage.setItem('learnhub_currentSelection', JSON.stringify({
+                    branch: currentBranch,
+                    year: currentYear,
+                    semester: currentSemester,
+                    subject: currentSubject
+                }));
+                
+                // Simulate loading delay
+                setTimeout(() => {
+                    // Show resources page
+                    showResourcesPage(currentBranch, currentYear, currentSemester, currentSubject);
+                    
+                    // Update URL without reloading
+                    const newUrl = `${window.location.pathname}?branch=${currentBranch}&year=${currentYear}&semester=${currentSemester}&subject=${encodeURIComponent(currentSubject)}`;
+                    window.history.pushState({}, '', newUrl);
+                    
+                    // Reset continue button
+                    continueBtnText.textContent = 'Continue';
+                    continueBtn.disabled = false;
+                }, 800);
+            }
+        });
+
+        // Handle back button
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            resourcesPage.style.display = 'none';
+            selectionPage.style.display = 'block';
+            
+            // Clear URL parameters
+            window.history.pushState({}, '', window.location.pathname);
+        });
+
+        // Initialize page
+        initUser();
+        checkUrlParams();
+    </script>
+</body>
+</html>

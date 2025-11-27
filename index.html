@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Student Learning Platform</title>
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--light-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .login-btn {
+            background-color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        main {
+            padding: 2rem;
+            margin-top: 80px; /* To account for fixed header */
+            min-height: calc(100vh - 160px);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--light-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .about-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .features-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .feature {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature:last-child {
+            border-bottom: none;
+        }
+
+        .feature h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .preview-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .preview-card {
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            background-color: white;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        .preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .preview-image {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preview-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-card:hover .preview-image img {
+            transform: scale(1.05);
+        }
+
+        .preview-content {
+            padding: 1rem 1.5rem;
+        }
+
+        .preview-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+                position: relative;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            main {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">LearnHub</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#preview">Preview</a></li>
+                <li><a href="login.html" class="login-btn">LOGIN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <h1>Your Ultimate College Learning Companion</h1>
+            <p>Access organized course materials, video lectures, and study resources all in one place.</p>
+            <a href="login.html" class="cta-btn">Start Your Learning Journey</a>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits">
+            <div class="benefit-card">
+                <h3>Structured Learning</h3>
+                <p>All resources neatly categorized by year, semester, and subject for easy navigation.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Comprehensive Resources</h3>
+                <p>Access curated YouTube playlists and PDF materials for each subject in your curriculum.</p>
+            </div>
+            <div class="benefit-card">
+                <h3>Time-Saving</h3>
+                <p>No more wasting time searching - all quality resources in one organized platform.</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <h2>About LearnHub</h2>
+            <p>LearnHub was created to revolutionize how college students access and organize their learning materials. Our platform brings together the best educational resources from across the web, structured specifically for your academic program.</p>
+            <p>We understand the challenges students face in finding quality, relevant materials for their courses. LearnHub solves this by providing a centralized, well-organized repository of video lectures and study materials tailored to your curriculum.</p>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2>Key Features</h2>
+            <div class="feature">
+                <h3>Curriculum-Aligned Resources</h3>
+                <p>All materials are organized according to standard college curricula, making it easy to find exactly what you need for your current courses.</p>
+            </div>
+            <div class="feature">
+                <h3>Video Lecture Library</h3>
+                <p>Access curated YouTube playlists from top educators, selected specifically for each subject in your program.</p>
+            </div>
+            <div class="feature">
+                <h3>Downloadable PDFs</h3>
+                <p>Get textbooks, lecture notes, and study guides in PDF format for offline access and easy printing.</p>
+            </div>
+            <div class="feature">
+                <h3>Progress Tracking</h3>
+                <p>Mark resources as completed and track your learning progress throughout the semester.</p>
+            </div>
+        </section>
+
+        <!-- Preview Section with Buttons -->
+        <!-- Preview Section with Clickable Cards -->
+<section id="preview" class="preview-section">
+    <h2>Platform Preview</h2>
+    <div class="preview-container">
+        <!-- Academic Year Card -->
+        <a href="https://srkrec.edu.in/syllabus.php" target="_blank" class="preview-card" style="text-decoration: none;">
+            <div class="preview-image">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Year Selection Interface">
+            </div>
+            <div class="preview-content">
+                <h3>Select Your Academic Year</h3>
+                <p>Choose from 1st to 4th year options to see relevant materials.</p>
+            </div>
+        </a>
+
+        <!-- Subject-Specific Materials Card -->
+        <!-- Subject-Specific Materials Card with 2 links -->
+<div class="preview-card">
+    <div class="preview-image">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+             alt="Subject Resources Interface">
+    </div>
+    <div class="preview-content">
+        <h3>Subject-Specific Materials</h3>
+        <p>Access organized video lectures and PDF resources for each subject.</p>
+        <!-- Main Link -->
+        <a href="https://www.hsslive.in/2015/06/plus-two-xii-computer-science-notes.html" target="_blank" class="cta-btn">View Notes</a>
+        <!-- Additional Link -->
+        <a href="https://www.freecodecamp.org/" target="_blank" class="cta-btn">Additional Resources</a>
+    </div>
+</div>
+
+
+        <!-- Embedded Video Player Card -->
+        <a href="https://www.youtube.com/results?search_query=sudhakar+atchala" target="_blank" class="preview-card" style="text-decoration: none;">
+            <div class="preview-image">
+                <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Video Lectures Interface">
+            </div>
+            <div class="preview-content">
+                <h3>Embedded Video Player</h3>
+                <p>Watch curated YouTube lectures without leaving the platform.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+
+        <!-- Final CTA -->
+        <section class="hero">
+            <h1>Ready to Transform Your Learning Experience?</h1>
+            <p>Join thousands of students who are already studying smarter with LearnHub.</p>
+            <a href="login.html" class="cta-btn">Get Started Now</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 LearnHub. All rights reserved.</p>
+    </footer>
+</body>
+</html>

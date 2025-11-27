@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Platform - Login</title>
+    <!-- Add Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-auth-compat.js"></script>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --danger-color: #ef233c;
+            --google-red: #DB4437;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            animation: fadeIn 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .auth-header p {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background-color: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            background-color: white;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 38px;
+            cursor: pointer;
+            color: #6c757d;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+        }
+
+        .submit-btn:disabled {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .auth-switch a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-switch a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .message {
+            margin-top: 1rem;
+            padding: 0.9rem;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .error-message {
+            background-color: rgba(239, 35, 60, 0.08);
+            color: var(--danger-color);
+            border: 1px solid rgba(239, 35, 60, 0.2);
+        }
+
+        .success-message {
+            background-color: rgba(76, 201, 240, 0.08);
+            color: var(--success-color);
+            border: 1px solid rgba(76, 201, 240, 0.2);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: #adb5bd;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .divider::before {
+            margin-right: 1rem;
+        }
+
+        .divider::after {
+            margin-left: 1rem;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .social-btn i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .google-btn {
+            background-color: var(--google-red);
+        }
+
+        .google-btn:hover {
+            background-color: #c23321;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .forgot-password a {
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .forgot-password a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Social login error message */
+        .social-error {
+            text-align: center;
+            color: var(--danger-color);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 1.75rem;
+            }
+            
+            .auth-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .form-group input,
+            .submit-btn,
+            .social-btn {
+                padding: 0.8rem;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google API client -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Login Form (shown by default) -->
+        <div class="auth-card" id="loginCard">
+            <div class="auth-header">
+                <h1>Welcome to LearnHub</h1>
+                <p>Login to access your learning resources</p>
+            </div>
+            
+            <!-- Email/Password Login -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+                </div>
+                <button type="submit" class="submit-btn" id="loginBtn">
+                    <span id="loginBtnText">Login</span>
+                </button>
+            </form>
+            
+            <div id="loginError" class="message error-message"></div>
+            <div id="loginSuccess" class="message success-message"></div>
+            
+            <div class="divider">or</div>
+            
+            <!-- Google Login Button -->
+            <div class="social-login">
+                <button id="googleLoginBtn" class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <div id="googleLoginError" class="social-error">Google sign-in failed. Please try again.</div>
+                
+                <!-- Google OAuth Button (hidden, we'll trigger it programmatically) -->
+                <div id="g_id_onload"
+                    data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                    data-context="signin"
+                    data-ux_mode="popup"
+                    data-callback="handleGoogleSignIn"
+                    data-auto_prompt="false"
+                    style="display: none;">
+                </div>
+            </div>
+            
+            <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Create one</a></p>
+        </div>
+        
+        <!-- Registration Form (hidden by default) -->
+        <div class="auth-card" id="registerCard" style="display: none;">
+            <div class="auth-header">
+                <h1>Create Your Account</h1>
+                <p>Join our learning community</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password" required placeholder="Create a password">
+                    <i class="fas fa-eye password-toggle" id="toggleRegPassword"></i>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                    <i class="fas fa-eye password-toggle" id="toggleConfirmPassword"></i>
+                </div>
+                <button type="submit" class="submit-btn" id="registerBtn">
+                    <span id="registerBtnText">Create Account</span>
+                </button>
+            </form>
+            
+            <div id="registerError" class="message error-message"></div>
+            <div id="registerSuccess" class="message success-message"></div>
+            
+            <div class="divider">or</div>
+            
+            <!-- Google Registration Button -->
+            <div class="social-login">
+                <button id="googleRegisterBtn" class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <div id="googleRegisterError" class="social-error">Google sign-in failed. Please try again.</div>
+            </div>
+            
+            <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+        </div>
+        
+        <!-- Forgot Password Form (hidden by default) -->
+        <div class="auth-card" id="forgotPasswordCard" style="display: none;">
+            <div class="auth-header">
+                <h1>Reset Your Password</h1>
+                <p>Enter your email to receive a reset link</p>
+            </div>
+            
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="forgotEmail">Email</label>
+                    <input type="email" id="forgotEmail" name="email" required placeholder="Enter your email">
+                </div>
+                <button type="submit" class="submit-btn" id="resetBtn">
+                    <span id="resetBtnText">Send Reset Link</span>
+                </button>
+            </form>
+            
+            <div id="forgotError" class="message error-message"></div>
+            <div id="forgotSuccess" class="message success-message"></div>
+            
+            <p class="auth-switch"><a href="#" id="backToLogin">Back to login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD4-VH5-qTE6qTrbFdl7n5RGVz5ZN-rCSU",
+            authDomain: "srkr-pdfs-website.firebaseapp.com",
+            projectId: "srkr-pdfs-website",
+            storageBucket: "srkr-pdfs-website.appspot.com",
+            messagingSenderId: "927402606650",
+            appId: "1:927402606650:web:5d44e2306916cc98f57503",
+            measurementId: "G-Q23D312HF8"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+        
+        const loginError = document.getElementById('loginError');
+        const loginSuccess = document.getElementById('loginSuccess');
+        const registerError = document.getElementById('registerError');
+        const registerSuccess = document.getElementById('registerSuccess');
+        const forgotError = document.getElementById('forgotError');
+        const forgotSuccess = document.getElementById('forgotSuccess');
+        
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const backToLogin = document.getElementById('backToLogin');
+        const forgotPassword = document.getElementById('forgotPassword');
+        
+        const loginCard = document.getElementById('loginCard');
+        const registerCard = document.getElementById('registerCard');
+        const forgotPasswordCard = document.getElementById('forgotPasswordCard');
+        
+        const loginBtn = document.getElementById('loginBtn');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const registerBtn = document.getElementById('registerBtn');
+        const registerBtnText = document.getElementById('registerBtnText');
+        const resetBtn = document.getElementById('resetBtn');
+        const resetBtnText = document.getElementById('resetBtnText');
+        
+        // Google login buttons and error messages
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        const googleRegisterBtn = document.getElementById('googleRegisterBtn');
+        
+        const googleLoginError = document.getElementById('googleLoginError');
+        const googleRegisterError = document.getElementById('googleRegisterError');
+
+        // Password toggle functionality
+        function setupPasswordToggle(toggleId, inputId) {
+            const toggle = document.getElementById(toggleId);
+            const input = document.getElementById(inputId);
+            
+            toggle.addEventListener('click', () => {
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                toggle.classList.toggle('fa-eye-slash');
+            });
+        }
+        
+        setupPasswordToggle('togglePassword', 'password');
+        setupPasswordToggle('toggleRegPassword', 'regPassword');
+        setupPasswordToggle('toggleConfirmPassword', 'confirmPassword');
+        
+        // Toggle between forms
+        function showForm(formToShow) {
+            loginCard.style.display = 'none';
+            registerCard.style.display = 'none';
+            forgotPasswordCard.style.display = 'none';
+            
+            formToShow.style.display = 'block';
+            
+            // Clear all error messages when switching forms
+            clearAllErrorMessages();
+        }
+        
+        // Clear all error messages
+        function clearAllErrorMessages() {
+            loginError.style.display = 'none';
+            registerError.style.display = 'none';
+            forgotError.style.display = 'none';
+            
+            googleLoginError.style.display = 'none';
+            googleRegisterError.style.display = 'none';
+        }
+        
+        showRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(registerCard);
+        });
+        
+        showLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(loginCard);
+        });
+        
+        backToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(loginCard);
+        });
+        
+        forgotPassword.addEventListener('click', (e) => {
+            e.preventDefault();
+            showForm(forgotPasswordCard);
+        });
+        
+        // Show loading state on buttons
+        function showLoading(button, buttonText) {
+            button.disabled = true;
+            buttonText.innerHTML = '<span class="spinner"></span> Processing...';
+        }
+        
+        function hideLoading(button, buttonText, originalText) {
+            button.disabled = false;
+            buttonText.textContent = originalText;
+        }
+        
+        // Login Form Submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Hide previous messages
+            loginError.style.display = 'none';
+            loginSuccess.style.display = 'none';
+            
+            // Show loading state
+            showLoading(loginBtn, loginBtnText);
+            
+            try {
+                // Sign in with Firebase
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Successful login
+                loginSuccess.textContent = 'Login successful! Redirecting...';
+                loginSuccess.style.display = 'block';
+                
+                // Store minimal user data in localStorage
+                localStorage.setItem('learnhub_currentUser', JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    displayName: user.displayName || user.email.split('@')[0]
+                }));
+                
+                // Redirect to home page after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = 'preview.html';
+                }, 1500);
+            } catch (error) {
+                // Handle Errors
+                let errorMessage;
+                switch (error.code) {
+                    case 'auth/user-not-found':
+                        errorMessage = 'No user found with this email.';
+                        break;
+                    case 'auth/wrong-password':
+                        errorMessage = 'Incorrect password. Please try again.';
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage = 'Invalid email format.';
+                        break;
+                    default:
+                        errorMessage = 'Login failed. Please try again.';
+                }
+                
+                loginError.textContent = errorMessage;
+                loginError.style.display = 'block';
+                
+                // Hide loading state
+                hideLoading(loginBtn, loginBtnText, 'Login');
+            }
+        });
+        
+        // Register Form Submission
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Hide previous messages
+            registerError.style.display = 'none';
+            registerSuccess.style.display = 'none';
+            
+            // Validation
+            if (password !== confirmPassword) {
+                registerError.textContent = 'Passwords do not match!';
+                registerError.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 8) {
+                registerError.textContent = 'Password must be at least 8 characters long!';
+                registerError.style.display = 'block';
+                return;
+            }
+            
+            // Show loading state
+            showLoading(registerBtn, registerBtnText);
+            
+            try {
+                // Create user with Firebase
+                await auth.createUserWithEmailAndPassword(email, password);
+                
+                // Show success message
+                registerSuccess.textContent = 'Registration successful! Please login with your credentials.';
+                registerSuccess.style.display = 'block';
+                
+                // Clear form
+                registerForm.reset();
+                
+                // Hide loading state
+                hideLoading(registerBtn, registerBtnText, 'Create Account');
+                
+                // Switch to login form but don't automatically login
+                setTimeout(() => {
+                    showForm(loginCard);
+                    // Pre-fill the email field
+                    document.getElementById('email').value = email;
+                    // Show success message on login form
+                    loginSuccess.textContent = 'Account created successfully! Please login.';
+                    loginSuccess.style.display = 'block';
+                }, 1500);
+                
+            } catch (error) {
+                // Handle Errors
+                let errorMessage;
+                switch (error.code) {
+                    case 'auth/email-already-in-use':
+                        errorMessage = 'Email already registered!';
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage = 'Invalid email format.';
+                        break;
+                    case 'auth/weak-password':
+                        errorMessage = 'Password should be at least 6 characters.';
+                        break;
+                    default:
+                        errorMessage = 'Registration failed. Please try again.';
+                }
+                
+                registerError.textContent = errorMessage;
+                registerError.style.display = 'block';
+                
+                // Hide loading state
+                hideLoading(registerBtn, registerBtnText, 'Create Account');
+            }
+        });
+        
+        // Forgot Password Form Submission
+        forgotPasswordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('forgotEmail').value.trim();
+            
+            // Hide previous messages
+            forgotError.style.display = 'none';
+            forgotSuccess.style.display = 'none';
+            
+            // Show loading state
+            showLoading(resetBtn, resetBtnText);
+            
+            try {
+                // Send password reset email
+                await auth.sendPasswordResetEmail(email);
+                
+                // Success
+                forgotSuccess.textContent = `Password reset link sent to ${email}`;
+                forgotSuccess.style.display = 'block';
+                forgotPasswordForm.reset();
+            } catch (error) {
+                // Error
+                forgotError.textContent = 'No account found with that email address';
+                forgotError.style.display = 'block';
+            }
+            
+            // Hide loading state
+            hideLoading(resetBtn, resetBtnText, 'Send Reset Link');
+        });
+
+        // Google Sign-In Handler
+        function handleGoogleSignIn(response) {
+            try {
+                // Clear any previous error messages
+                googleLoginError.style.display = 'none';
+                googleRegisterError.style.display = 'none';
+                
+                // Decode the JWT response to get user info
+                const responsePayload = decodeJWTResponse(response.credential);
+                
+                // Validate the response
+                if (!responsePayload || !responsePayload.email || !responsePayload.sub) {
+                    throw new Error('Invalid Google credentials');
+                }
+                
+                // Create Firebase credential
+                const credential = firebase.auth.GoogleAuthProvider.credential(response.credential);
+                
+                // Sign in with Firebase
+                auth.signInWithCredential(credential)
+                    .then((userCredential) => {
+                        const user = userCredential.user;
+                        
+                        // Show success message
+                        const successElement = registerCard.style.display === 'none' ? loginSuccess : registerSuccess;
+                        successElement.textContent = 'Google login successful! Redirecting...';
+                        successElement.style.display = 'block';
+                        
+                        // Store minimal user data
+                        localStorage.setItem('learnhub_currentUser', JSON.stringify({
+                            uid: user.uid,
+                            email: user.email,
+                            displayName: user.displayName || user.email.split('@')[0]
+                        }));
+                        
+                        // Redirect to home page
+                        setTimeout(() => {
+                            window.location.href = 'preview.html';
+                        }, 1500);
+                    })
+                    .catch((error) => {
+                        throw error;
+                    });
+            } catch (error) {
+                // Show error message
+                const errorElement = registerCard.style.display === 'none' ? googleLoginError : googleRegisterError;
+                errorElement.textContent = 'Google sign-in failed. Please try again.';
+                errorElement.style.display = 'block';
+                
+                console.error('Google sign-in error:', error);
+            }
+        }
+        
+        // Helper function to decode JWT
+        function decodeJWTResponse(token) {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            
+            return JSON.parse(jsonPayload);
+        }
+        
+        // Trigger Google Sign-In
+        googleLoginBtn.addEventListener('click', () => {
+            // Clear previous error
+            googleLoginError.style.display = 'none';
+            
+            // This triggers the Google One Tap prompt
+            google.accounts.id.prompt();
+        });
+        
+        googleRegisterBtn.addEventListener('click', () => {
+            // Clear previous error
+            googleRegisterError.style.display = 'none';
+            
+            // This triggers the Google One Tap prompt
+            google.accounts.id.prompt();
+        });
+        
+        // Initialize Google OAuth
+        window.onload = function() {
+            google.accounts.id.initialize({
+                client_id: "661122459977-a6t54absm8dnj2qaf1js6kkhcd0n95qk.apps.googleusercontent.com",
+                callback: handleGoogleSignIn
+            });
+            
+            // Check auth state
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    // User is signed in
+                    localStorage.setItem('learnhub_currentUser', JSON.stringify({
+                        uid: user.uid,
+                        email: user.email,
+                        displayName: user.displayName || user.email.split('@')[0]
+                    }));
+                    
+                    // If user is already logged in, redirect to preview page
+                    if (window.location.pathname.endsWith('login.html')) {
+                        window.location.href = 'preview.html';
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
